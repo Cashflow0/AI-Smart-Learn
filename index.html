@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <meta name="description" content="คู่มือเรียนรู้และใช้งาน AI ภาษาไทย สำหรับงานออฟฟิศและบริการลูกค้า">
+    <title>AI Smart Learn — เรียนรู้ AI ง่ายๆ เพื่อการทำงาน</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            --primary: #6258e8;
+            --primary-dark: #4f46c7;
+            --primary-light: #eeedff;
+            --pink: #e85a9b;
+            --bg: #f6f7fb;
+            --card: #fff;
+            --text: #20233a;
+            --muted: #72768b;
+            --line: #e9eaf1;
+            --success: #138b67;
+            --danger: #c83d54;
+            --shadow: 0 12px 32px rgb(34 37 75 / 6%);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Prompt", sans-serif;
+            line-height: 1.65;
+        }
+        button { font: inherit; }
+        button:focus-visible, a:focus-visible {
+            outline: 3px solid #a5a0ff;
+            outline-offset: 3px;
+        }
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 38px 24px 70px;
+            color: #fff;
+            background: linear-gradient(125deg, #564ce0, #8b5cf6 72%, #bd67dc);
+        }
+        .hero::after {
+            position: absolute;
+            right: -65px;
+            bottom: -180px;
+            width: 360px;
+            height: 360px;
+            border: 1px solid rgb(255 255 255 / 18%);
+            border-radius: 50%;
+            box-shadow: 0 0 0 40px rgb(255 255 255 / 5%), 0 0 0 80px rgb(255 255 255 / 4%);
+            content: "";
+            pointer-events: none;
+        }
+        .hero-inner, main, .nav-wrap { width: min(100% - 40px, 760px); margin-inline: auto; }
+        .brand { display: flex; align-items: center; gap: 10px; font-size: .88rem; font-weight: 600; opacity: .94; }
+        .brand-mark {
+            display: grid;
+            width: 34px;
+            height: 34px;
+            place-items: center;
+            border: 1px solid rgb(255 255 255 / 30%);
+            border-radius: 11px;
+            background: rgb(255 255 255 / 16%);
+        }
+        .hero h1 { max-width: 600px; margin: 24px 0 8px; font-size: clamp(1.7rem, 5vw, 2.45rem); line-height: 1.35; }
+        .hero p { max-width: 590px; margin: 0; color: rgb(255 255 255 / 85%); font-size: .98rem; }
+        .hero-note { display: inline-flex; gap: 7px; align-items: center; margin-top: 21px; padding: 7px 12px; border: 1px solid rgb(255 255 255 / 24%); border-radius: 999px; background: rgb(255 255 255 / 12%); font-size: .78rem; }
+        .nav-wrap { position: relative; z-index: 1; margin-top: -32px; }
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 9px;
+            border: 1px solid var(--line);
+            border-radius: 17px;
+            background: var(--card);
+            box-shadow: var(--shadow);
+            scrollbar-width: thin;
+        }
+        .tab-btn {
+            flex: 1 0 auto;
+            padding: 10px 15px;
+            border: 0;
+            border-radius: 11px;
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: .83rem;
+            transition: background .2s, color .2s;
+        }
+        .tab-btn:hover { background: #f6f5ff; color: var(--primary); }
+        .tab-btn[aria-selected="true"] { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgb(98 88 232 / 25%); }
+        main { padding-top: 28px; padding-bottom: 56px; }
+        .section { display: none; animation: appear .24s ease-out; }
+        .section.active { display: block; }
+        @keyframes appear { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        .section-heading { margin: 0 0 16px; }
+        .eyebrow { color: var(--primary); font-size: .76rem; font-weight: 600; letter-spacing: .04em; }
+        .section-heading h2 { margin: 3px 0 4px; font-size: 1.4rem; line-height: 1.4; }
+        .section-heading p { margin: 0; color: var(--muted); font-size: .9rem; }
+        .card {
+            margin-bottom: 14px;
+            padding: 21px;
+            border: 1px solid var(--line);
+            border-radius: 17px;
+            background: var(--card);
+            box-shadow: 0 4px 14px rgb(34 37 75 / 3%);
+        }
+        .card h3 { display: flex; align-items: center; gap: 9px; margin: 0 0 9px; font-size: 1.03rem; }
+        .card p { margin: 0 0 11px; color: #51556b; font-size: .91rem; }
+        .card p:last-child { margin-bottom: 0; }
+        .card strong { color: var(--text); }
+        .card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .tool-card { margin: 0; padding: 17px; }
+        .tool-icon { display: grid; width: 39px; height: 39px; margin-bottom: 10px; place-items: center; border-radius: 12px; background: var(--primary-light); font-size: 1.2rem; }
+        .tool-card h3 { margin-bottom: 5px; font-size: .94rem; }
+        .tool-card p { margin: 0; font-size: .82rem; }
+        .callout { padding: 14px 16px; border-left: 4px solid var(--pink); border-radius: 8px 12px 12px 8px; background: #fff3f8; color: #694455; font-size: .86rem; }
+        .steps { display: grid; gap: 10px; }
+        .step { display: grid; grid-template-columns: 35px 1fr; gap: 11px; align-items: start; padding: 13px; border-radius: 12px; background: #f8f8fc; }
+        .step-number { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 10px; background: var(--primary-light); color: var(--primary); font-weight: 700; }
+        .step strong { display: block; margin-bottom: 2px; color: var(--text); font-size: .9rem; }
+        .step p { margin: 0; font-size: .83rem; }
+        .prompt-box { overflow: hidden; margin-top: 12px; border-radius: 13px; background: #22253b; color: #f3f3fb; }
+        .prompt-label { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 15px 0; color: #c5c6db; font-size: .75rem; }
+        .prompt-text { padding: 9px 15px 13px; color: #f0efff; font-size: .84rem; white-space: pre-wrap; }
+        .copy-btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            width: 100%;
+            padding: 10px 14px;
+            border: 0;
+            background: #353852;
+            color: white;
+            cursor: pointer;
+            font-size: .82rem;
+            transition: background .2s;
+        }
+        .copy-btn:hover { background: #454967; }
+        .copy-btn.copied { background: #176f56; }
+        .tip-tag { display: inline-block; margin-bottom: 8px; padding: 4px 9px; border-radius: 999px; background: var(--primary-light); color: var(--primary); font-size: .73rem; font-weight: 600; }
+        .quiz-option {
+            display: block;
+            width: 100%;
+            margin: 9px 0;
+            padding: 12px 14px;
+            border: 1px solid #e3e4ed;
+            border-radius: 11px;
+            background: #fff;
+            color: var(--text);
+            cursor: pointer;
+            text-align: left;
+            font-size: .88rem;
+            transition: border .18s, background .18s;
+        }
+        .quiz-option:hover:not(:disabled) { border-color: var(--primary); background: #faf9ff; }
+        .quiz-option:disabled { cursor: default; }
+        .quiz-option.correct { border-color: #54b999; background: #e9f8f2; color: #12684f; }
+        .quiz-option.wrong { border-color: #e58b98; background: #fff0f2; color: #a42e43; }
+        .quiz-feedback { min-height: 26px; margin: 8px 0 0 !important; font-size: .86rem !important; font-weight: 500; }
+        .quiz-feedback.good { color: var(--success); }
+        .quiz-feedback.bad { color: var(--danger); }
+        .quiz-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; color: var(--muted); font-size: .8rem; }
+        .action-btn { padding: 9px 15px; border: 0; border-radius: 9px; background: var(--primary); color: white; cursor: pointer; font-size: .82rem; font-weight: 500; }
+        .action-btn:hover { background: var(--primary-dark); }
+        .action-btn:disabled { background: #c9c8d8; cursor: not-allowed; }
+        footer { padding: 20px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: .76rem; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+        @media (max-width: 540px) {
+            .hero { padding: 28px 20px 58px; }
+            .hero-inner, main, .nav-wrap { width: min(100% - 28px, 760px); }
+            .hero h1 { margin-top: 18px; }
+            .nav-tabs { gap: 5px; padding: 7px; }
+            .tab-btn { padding: 9px 12px; font-size: .78rem; }
+            main { padding-top: 22px; }
+            .card { padding: 17px; }
+            .card-grid { grid-template-columns: 1fr; }
+            .tool-card { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; }
+            .tool-icon { grid-row: span 2; margin: 0; }
+            .tool-card h3 { align-self: end; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span> AI SMART LEARN</div>
+            <h1>เรียนรู้ AI ง่ายๆ<br>เพื่อทำงานได้เก่งขึ้น</h1>
+            <p>คู่มือเริ่มต้นสำหรับงานออฟฟิศ Backoffice และ Customer Support เรียนรู้ทีละขั้น พร้อมพรอมป์ต์ที่นำไปใช้ได้ทันที</p>
+            <div class="hero-note"><span aria-hidden="true">⏱</span> เรียนจบได้ใน 10 นาที · ไม่ต้องมีพื้นฐาน</div>
+        </div>
+    </header>
+
+    <div class="nav-wrap">
+        <nav class="nav-tabs" role="tablist" aria-label="บทเรียน AI Smart Learn">
+            <button class="tab-btn" id="tab-basics" role="tab" aria-selected="true" aria-controls="basics" tabindex="0">01 · รู้จัก AI</button>
+            <button class="tab-btn" id="tab-formula" role="tab" aria-selected="false" aria-controls="formula" tabindex="-1">02 · เขียน Prompt</button>
+            <button class="tab-btn" id="tab-support" role="tab" aria-selected="false" aria-controls="support" tabindex="-1">03 · งาน Support</button>
+            <button class="tab-btn" id="tab-career" role="tab" aria-selected="false" aria-controls="career" tabindex="-1">04 · สมัครงาน</button>
+            <button class="tab-btn" id="tab-quiz" role="tab" aria-selected="false" aria-controls="quiz" tabindex="-1">05 · แบบทดสอบ</button>
+        </nav>
+    </div>
+
+    <main>
+        <section id="basics" class="section active" role="tabpanel" aria-labelledby="tab-basics" tabindex="0">
+            <div class="section-heading">
+                <span class="eyebrow">บทเรียนที่ 1 · พื้นฐาน</span>
+                <h2>เริ่มต้นทำความรู้จัก AI</h2>
+                <p>เริ่มจากเครื่องมือที่มีทางเลือกใช้ฟรี ไม่ต้องซื้อแพ็กเกจเพื่อเรียนรู้พื้นฐาน</p>
+            </div>
+            <article class="card">
+                <h3><span aria-hidden="true">🤖</span> AI คืออะไร?</h3>
+                <p>ลองนึกภาพว่า AI เป็น <strong>ผู้ช่วยที่อ่าน เขียน สรุป และระดมความคิดได้รวดเร็ว</strong> เราสามารถคุยกับ AI ด้วยภาษาปกติได้ แต่คำตอบอาจผิดหรือไม่ครบ จึงควรตรวจสอบก่อนนำไปใช้เสมอ</p>
+                <div class="callout">AI ช่วยให้งานเร็วขึ้นได้ แต่การตัดสินใจและตรวจทานยังเป็นหน้าที่ของเรา</div>
+            </article>
+            <div class="card">
+                <h3><span aria-hidden="true">🧰</span> เริ่มใช้ AI ฟรีได้ที่ไหน?</h3>
+                <div class="card-grid">
+                    <article class="card tool-card">
+                        <span class="tool-icon" aria-hidden="true">💬</span>
+                        <h3>ChatGPT · มีตัวเลือกใช้ฟรี</h3>
+                        <p>ช่วยคิดไอเดีย ร่างข้อความ และตอบคำถามได้ โดยการใช้งานฟรีอาจมีขีดจำกัด</p>
+                    </article>
+                    <article class="card tool-card">
+                        <span class="tool-icon" aria-hidden="true">✍️</span>
+                        <h3>Claude · มีตัวเลือกใช้ฟรี</h3>
+                        <p>ช่วยเขียนและปรับภาษาได้ การใช้งานและฟีเจอร์อาจต่างกันตามแผน</p>
+                    </article>
+                    <article class="card tool-card">
+                        <span class="tool-icon" aria-hidden="true">🔎</span>
+                        <h3>Gemini · มีตัวเลือกใช้ฟรี</h3>
+                        <p>ช่วยค้นคว้าและทำงานกับบริการ Google บางส่วน โดยอาจมีข้อจำกัดการใช้งาน</p>
+                    </article>
+                    <article class="card tool-card">
+                        <span class="tool-icon" aria-hidden="true">🛡️</span>
+                        <h3>ใช้ให้ปลอดภัย</h3>
+                        <p>อย่าป้อนรหัสผ่าน ข้อมูลลูกค้า หรือข้อมูลลับของบริษัท</p>
+                    </article>
+                </div>
+                <div class="callout" style="margin-top: 12px">ใช้เฉพาะตัวเลือกที่ระบุว่าใช้ฟรี อย่าเริ่มทดลองใช้ฟรีที่ขอวิธีชำระเงินหากไม่ต้องการถูกเรียกเก็บเงิน เงื่อนไขและโควต้าฟรีอาจเปลี่ยนตามเวลา ประเทศ และบัญชีผู้ใช้ โปรดตรวจสอบก่อนสมัคร</div>
+            </div>
+        </section>
+
+        <section id="formula" class="section" role="tabpanel" aria-labelledby="tab-formula" tabindex="0">
+            <div class="section-heading">
+                <span class="eyebrow">บทเรียนที่ 2 · สื่อสารกับ AI</span>
+                <h2>เขียน Prompt ให้ได้คำตอบตรงใจ</h2>
+                <p>บอก AI ให้ชัดว่าอยากให้ทำอะไร ใช้ข้อมูลไหน และต้องการผลลัพธ์แบบใด</p>
+            </div>
+            <article class="card">
+                <h3><span aria-hidden="true">🎯</span> สูตร R–T–C–F</h3>
+                <div class="steps">
+                    <div class="step"><span class="step-number">R</span><div><strong>Role · บทบาท</strong><p>กำหนดมุมมอง เช่น “คุณคือเจ้าหน้าที่บริการลูกค้ามืออาชีพ”</p></div></div>
+                    <div class="step"><span class="step-number">T</span><div><strong>Task · งานที่ต้องทำ</strong><p>ระบุให้ชัด เช่น “ช่วยร่างอีเมลขอโทษลูกค้า”</p></div></div>
+                    <div class="step"><span class="step-number">C</span><div><strong>Context · บริบท</strong><p>ให้รายละเอียดที่จำเป็น เช่น “พัสดุล่าช้า 2 วัน คาดว่าจะถึงพรุ่งนี้”</p></div></div>
+                    <div class="step"><span class="step-number">F</span><div><strong>Format · รูปแบบ</strong><p>บอกโทนและความยาว เช่น “สุภาพ อบอุ่น ไม่เกิน 5 บรรทัด”</p></div></div>
+                </div>
+            </article>
+            <article class="card">
+                <span class="tip-tag">ตัวอย่างพร้อมใช้</span>
+                <h3><span aria-hidden="true">📋</span> พรอมป์ต์เขียนอีเมลขอโทษ</h3>
+                <p>ปรับข้อมูลในวงเล็บให้ตรงกับสถานการณ์จริง และตรวจทานก่อนส่ง</p>
+                <div class="prompt-box">
+                    <div class="prompt-label"><span>ตัวอย่าง Prompt</span><span>R · T · C · F</span></div>
+                    <div class="prompt-text" id="prompt-email">คุณคือเจ้าหน้าที่ Customer Support มืออาชีพ ช่วยเขียนอีเมลภาษาอังกฤษเพื่อขอโทษลูกค้าที่จัดส่งสินค้าล่าช้า 2 วัน เนื่องจากสภาพอากาศ แจ้งว่าสินค้าคาดว่าจะถึงวันพรุ่งนี้ และมอบโค้ดส่วนลด 10% (โค้ด: SORRY10) สำหรับครั้งถัดไป ใช้ภาษาสุภาพ ใส่ใจ และกระชับ ไม่เกิน 5 บรรทัด</div>
+                    <button class="copy-btn" type="button" data-copy="prompt-email"><span aria-hidden="true">▢</span> คัดลอก Prompt</button>
+                </div>
+            </article>
+        </section>
+
+        <section id="support" class="section" role="tabpanel" aria-labelledby="tab-support" tabindex="0">
+            <div class="section-heading">
+                <span class="eyebrow">บทเรียนที่ 3 · ใช้ AI ช่วยงาน</span>
+                <h2>ตัวช่วยสำหรับงาน Support</h2>
+                <p>เริ่มจากร่างคำตอบและสรุปประเด็น แล้วตรวจสอบความถูกต้องก่อนใช้งาน</p>
+            </div>
+            <article class="card">
+                <span class="tip-tag">งานบริการลูกค้า</span>
+                <h3><span aria-hidden="true">💬</span> รับมือลูกค้าที่กำลังไม่พอใจ</h3>
+                <p>ใช้ AI ช่วยปรับถ้อยคำให้ใจเย็น เห็นอกเห็นใจ และเสนอขั้นตอนแก้ไขอย่างชัดเจน</p>
+                <div class="prompt-box">
+                    <div class="prompt-label"><span>Prompt ตัวอย่าง</span><span>คัดลอกไปปรับใช้</span></div>
+                    <div class="prompt-text" id="prompt-angry">คุณคือเจ้าหน้าที่ Customer Support ที่ใจเย็น ช่วยร่างคำตอบลูกค้าที่ไม่พอใจเรื่อง [ปัญหา] โดยเริ่มจากรับฟังและขอโทษอย่างจริงใจ อธิบายสิ่งที่เราจะตรวจสอบหรือทำต่อไปโดยไม่สัญญาเกินจริง ใช้ภาษาไทยสุภาพ กระชับ และไม่กล่าวโทษลูกค้า ห้ามใส่ข้อมูลที่ฉันไม่ได้ให้</div>
+                    <button class="copy-btn" type="button" data-copy="prompt-angry"><span aria-hidden="true">▢</span> คัดลอก Prompt</button>
+                </div>
+            </article>
+            <article class="card">
+                <span class="tip-tag">งาน Backoffice</span>
+                <h3><span aria-hidden="true">🗂️</span> สรุปข้อความหรือบันทึกประชุม</h3>
+                <p>แทนที่วงเล็บด้วยข้อมูลที่ไม่มีข้อมูลลับหรือข้อมูลส่วนบุคคล</p>
+                <div class="prompt-box">
+                    <div class="prompt-label"><span>Prompt ตัวอย่าง</span><span>คัดลอกไปปรับใช้</span></div>
+                    <div class="prompt-text" id="prompt-summary">ช่วยสรุปข้อความด้านล่างเป็นภาษาไทย โดยแบ่งเป็น 1) ประเด็นสำคัญ 2) งานที่ต้องทำและผู้รับผิดชอบ (ถ้ามีระบุ) 3) กำหนดเวลา (ถ้ามีระบุ) หากข้อมูลส่วนใดไม่มีในข้อความ ให้เขียนว่า “ไม่ได้ระบุ” ห้ามเดาหรือเพิ่มข้อมูล: [วางข้อความที่ไม่เป็นความลับที่นี่]</div>
+                    <button class="copy-btn" type="button" data-copy="prompt-summary"><span aria-hidden="true">▢</span> คัดลอก Prompt</button>
+                </div>
+            </article>
+            <div class="callout">ก่อนวางข้อความลงใน AI ให้ลบหรือแทนที่ชื่อ เบอร์โทร อีเมล เลขคำสั่งซื้อ และข้อมูลที่ระบุตัวบุคคลได้</div>
+        </section>
+
+        <section id="career" class="section" role="tabpanel" aria-labelledby="tab-career" tabindex="0">
+            <div class="section-heading">
+                <span class="eyebrow">บทเรียนที่ 4 · เตรียมสมัครงาน</span>
+                <h2>ใช้ AI ช่วยเตรียมสมัครงาน</h2>
+                <p>ให้ AI เป็นผู้ช่วยในการเตรียมตัว ไม่ใช่ผู้แต่งประสบการณ์แทนเรา</p>
+            </div>
+            <article class="card">
+                <h3><span aria-hidden="true">📝</span> ปรับเรซูเม่ให้ตรงกับตำแหน่ง</h3>
+                <p>แนบเฉพาะข้อมูลที่ยินดีเปิดเผย และใช้ประสบการณ์จริงของคุณเป็นหลัก</p>
+                <div class="prompt-box">
+                    <div class="prompt-label"><span>Prompt ตัวอย่าง</span><span>คัดลอกไปปรับใช้</span></div>
+                    <div class="prompt-text" id="prompt-resume">คุณคือผู้ช่วยเตรียมเรซูเม่ ช่วยปรับข้อความประสบการณ์ทำงานของฉันให้ชัดเจน กระชับ และเกี่ยวข้องกับตำแหน่ง [ชื่อตำแหน่ง] โดยใช้เฉพาะข้อเท็จจริงที่ให้ ห้ามแต่งตัวเลข ผลงาน หรือทักษะเพิ่ม หากมีข้อมูลที่ควรเติม ให้ถามฉันก่อน ใช้ภาษาไทยแบบมืออาชีพ: [วางประสบการณ์ที่ลบข้อมูลส่วนตัวแล้ว]</div>
+                    <button class="copy-btn" type="button" data-copy="prompt-resume"><span aria-hidden="true">▢</span> คัดลอก Prompt</button>
+                </div>
+            </article>
+            <article class="card">
+                <h3><span aria-hidden="true">🎤</span> ซ้อมตอบคำถามสัมภาษณ์</h3>
+                <p>ฝึกตอบให้เป็นธรรมชาติ และขอคำแนะนำเพื่อปรับปรุงคำตอบ</p>
+                <div class="prompt-box">
+                    <div class="prompt-label"><span>Prompt ตัวอย่าง</span><span>คัดลอกไปปรับใช้</span></div>
+                    <div class="prompt-text" id="prompt-interview">ช่วยจำลองการสัมภาษณ์งานตำแหน่ง [ชื่อตำแหน่ง] ถามฉันทีละ 1 คำถาม รอคำตอบก่อนจึงค่อยให้ข้อเสนอแนะเรื่องความชัดเจนและความเกี่ยวข้อง อย่าเขียนประสบการณ์แทนฉัน เริ่มจากคำถามสัมภาษณ์ทั่วไป 1 ข้อ</div>
+                    <button class="copy-btn" type="button" data-copy="prompt-interview"><span aria-hidden="true">▢</span> คัดลอก Prompt</button>
+                </div>
+            </article>
+        </section>
+
+        <section id="quiz" class="section" role="tabpanel" aria-labelledby="tab-quiz" tabindex="0">
+            <div class="section-heading">
+                <span class="eyebrow">บทเรียนที่ 5 · ทบทวนความเข้าใจ</span>
+                <h2>ลองทำแบบทดสอบสั้นๆ</h2>
+                <p>เลือกคำตอบที่เหมาะสมที่สุดในแต่ละข้อ</p>
+            </div>
+            <article class="card" id="quiz-card" aria-live="polite">
+                <span class="tip-tag" id="quiz-progress">ข้อ 1 จาก 3</span>
+                <h3 id="quiz-question"></h3>
+                <div id="quiz-options"></div>
+                <p id="quiz-feedback" class="quiz-feedback" aria-live="assertive"></p>
+                <div class="quiz-footer">
+                    <span id="quiz-score">คะแนน 0</span>
+                    <button class="action-btn" id="quiz-next" type="button" disabled>ข้อต่อไป</button>
+                </div>
+            </article>
+            <div class="callout">จำไว้: อย่าใส่ข้อมูลลับลงใน AI และควรตรวจสอบคำตอบจาก AI ก่อนนำไปใช้</div>
+        </section>
+    </main>
+    <footer>AI Smart Learn · เรียนรู้ ทดลอง และตรวจทานทุกครั้ง</footer>
+
+    <script>
+        const tabButtons = [...document.querySelectorAll('[role="tab"]')];
+        const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+
+        function activateTab(button, moveFocus = false) {
+            tabButtons.forEach((tab) => {
+                const selected = tab === button;
+                tab.setAttribute('aria-selected', String(selected));
+                tab.tabIndex = selected ? 0 : -1;
+            });
+            panels.forEach((panel) => panel.classList.toggle('active', panel.id === button.getAttribute('aria-controls')));
+            if (moveFocus) button.focus();
+        }
+
+        tabButtons.forEach((button, index) => {
+            button.addEventListener('click', () => activateTab(button));
+            button.addEventListener('keydown', (event) => {
+                let nextIndex;
+                if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabButtons.length;
+                else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabButtons.length) % tabButtons.length;
+                else if (event.key === 'Home') nextIndex = 0;
+                else if (event.key === 'End') nextIndex = tabButtons.length - 1;
+                else return;
+                event.preventDefault();
+                activateTab(tabButtons[nextIndex], true);
+            });
+        });
+
+        document.querySelectorAll('[data-copy]').forEach((button) => {
+            button.addEventListener('click', async () => {
+                const text = document.getElementById(button.dataset.copy).textContent.trim();
+                const originalText = button.innerHTML;
+                try {
+                    await navigator.clipboard.writeText(text);
+                    button.textContent = '✓ คัดลอกแล้ว';
+                    button.classList.add('copied');
+                    window.setTimeout(() => {
+                        button.innerHTML = originalText;
+                        button.classList.remove('copied');
+                    }, 1800);
+                } catch (error) {
+                    button.textContent = 'คัดลอกไม่สำเร็จ — โปรดลองเลือกข้อความ';
+                    window.setTimeout(() => { button.innerHTML = originalText; }, 2500);
+                }
+            });
+        });
+
+        const questions = [
+            {
+                question: 'ข้อใดเป็น Prompt ที่ให้บริบทและรูปแบบชัดเจนที่สุด?',
+                options: [
+                    'ช่วยเขียนอีเมลให้หน่อย',
+                    'ช่วยร่างอีเมลขอโทษลูกค้าเรื่องพัสดุล่าช้า 2 วัน ใช้ภาษาสุภาพและไม่เกิน 5 บรรทัด',
+                    'เขียนอะไรก็ได้เกี่ยวกับลูกค้า'
+                ],
+                answer: 1,
+                explanation: 'ถูกต้อง! ระบุงาน บริบท โทนภาษา และความยาวไว้ชัดเจน'
+            },
+            {
+                question: 'ข้อมูลแบบใดไม่ควรนำไปวางในเครื่องมือ AI สาธารณะ?',
+                options: [
+                    'ชื่อและเบอร์โทรศัพท์ของลูกค้า',
+                    'คำถามทั่วไปเกี่ยวกับการจัดลำดับงาน',
+                    'ตัวอย่างประโยคที่ไม่มีข้อมูลส่วนบุคคล'
+                ],
+                answer: 0,
+                explanation: 'ใช่แล้ว ควรปกป้องข้อมูลส่วนบุคคลและข้อมูลลับของบริษัท'
+            },
+            {
+                question: 'ก่อนนำคำตอบจาก AI ไปใช้ ควรทำอย่างไร?',
+                options: [
+                    'เชื่อคำตอบทันที เพราะ AI ตอบถูกเสมอ',
+                    'ส่งต่อโดยไม่ต้องอ่าน',
+                    'ตรวจสอบข้อเท็จจริงและปรับให้ตรงกับสถานการณ์'
+                ],
+                answer: 2,
+                explanation: 'ถูกต้อง ควรตรวจสอบและใช้วิจารณญาณของเราทุกครั้ง'
+            }
+        ];
+        let questionIndex = 0;
+        let score = 0;
+        let answered = false;
+        let quizComplete = false;
+        const questionTitle = document.getElementById('quiz-question');
+        const optionsContainer = document.getElementById('quiz-options');
+        const feedback = document.getElementById('quiz-feedback');
+        const nextButton = document.getElementById('quiz-next');
+
+        function renderQuestion() {
+            const item = questions[questionIndex];
+            answered = false;
+            quizComplete = false;
+            document.getElementById('quiz-progress').textContent = `ข้อ ${questionIndex + 1} จาก ${questions.length}`;
+            document.getElementById('quiz-score').textContent = `คะแนน ${score}`;
+            questionTitle.textContent = item.question;
+            feedback.textContent = '';
+            feedback.className = 'quiz-feedback';
+            optionsContainer.replaceChildren();
+            item.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'quiz-option';
+                button.textContent = option;
+                button.addEventListener('click', () => selectAnswer(index));
+                optionsContainer.append(button);
+            });
+            nextButton.disabled = true;
+            nextButton.textContent = questionIndex === questions.length - 1 ? 'ดูผลคะแนน' : 'ข้อต่อไป';
+        }
+
+        function selectAnswer(selectedIndex) {
+            if (answered) return;
+            answered = true;
+            const item = questions[questionIndex];
+            const options = [...optionsContainer.children];
+            options.forEach((option, index) => {
+                option.disabled = true;
+                if (index === item.answer) option.classList.add('correct');
+                else if (index === selectedIndex) option.classList.add('wrong');
+            });
+            const correct = selectedIndex === item.answer;
+            if (correct) score += 1;
+            feedback.textContent = correct ? item.explanation : `ยังไม่ถูก คำตอบที่ถูกคือ “${item.options[item.answer]}”`;
+            feedback.classList.add(correct ? 'good' : 'bad');
+            document.getElementById('quiz-score').textContent = `คะแนน ${score}`;
+            nextButton.disabled = false;
+        }
+
+        nextButton.addEventListener('click', () => {
+            if (quizComplete) {
+                questionIndex = 0;
+                score = 0;
+                renderQuestion();
+                return;
+            }
+            if (questionIndex < questions.length - 1) {
+                questionIndex += 1;
+                renderQuestion();
+            } else {
+                questionTitle.textContent = `ทำแบบทดสอบครบแล้ว ได้ ${score} จาก ${questions.length} คะแนน`;
+                optionsContainer.replaceChildren();
+                feedback.textContent = score === questions.length ? 'เยี่ยมมาก! พร้อมนำความรู้ไปลองใช้แล้ว' : 'ลองทบทวนบทเรียน แล้วทำแบบทดสอบอีกครั้งได้เลย';
+                feedback.className = `quiz-feedback ${score === questions.length ? 'good' : 'bad'}`;
+                document.getElementById('quiz-progress').textContent = 'สรุปผล';
+                nextButton.textContent = 'ทำอีกครั้ง';
+                quizComplete = true;
+            }
+        });
+
+        renderQuestion();
+    </script>
+</body>
+</html>
