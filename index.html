@@ -74,18 +74,17 @@
         .hero-note { display: inline-flex; gap: 7px; align-items: center; margin-top: 21px; padding: 7px 12px; border: 1px solid rgb(255 255 255 / 24%); border-radius: 999px; background: rgb(255 255 255 / 12%); font-size: .78rem; }
         .nav-wrap { position: relative; z-index: 1; margin-top: -32px; }
         .nav-tabs {
-            display: flex;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 8px;
-            overflow-x: auto;
             padding: 9px;
             border: 1px solid var(--line);
             border-radius: 17px;
             background: var(--card);
             box-shadow: var(--shadow);
-            scrollbar-width: thin;
         }
         .tab-btn {
-            flex: 1 0 auto;
+            min-width: 0;
             padding: 10px 15px;
             border: 0;
             border-radius: 11px;
@@ -179,7 +178,7 @@
             .hero { padding: 28px 20px 58px; }
             .hero-inner, main, .nav-wrap { width: min(100% - 28px, 760px); }
             .hero h1 { margin-top: 18px; }
-            .nav-tabs { gap: 5px; padding: 7px; }
+            .nav-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; padding: 7px; }
             .tab-btn { padding: 9px 12px; font-size: .78rem; }
             main { padding-top: 22px; }
             .card { padding: 17px; }
@@ -187,6 +186,9 @@
             .tool-card { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; }
             .tool-icon { grid-row: span 2; margin: 0; }
             .tool-card h3 { align-self: end; }
+        }
+        @media (min-width: 541px) and (max-width: 640px) {
+            .nav-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -199,7 +201,7 @@
             <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span> AI SMART LEARN</div>
             <h1>เรียนรู้ AI ง่ายๆ<br>เพื่อทำงานได้เก่งขึ้น</h1>
             <p>คู่มือเริ่มต้นสำหรับงานออฟฟิศ Backoffice และ Customer Support เรียนรู้ทีละขั้น พร้อมพรอมป์ต์ที่นำไปใช้ได้ทันที</p>
-            <div class="hero-note"><span aria-hidden="true">⏱</span> เรียนจบได้ใน 10 นาที · ไม่ต้องมีพื้นฐาน</div>
+            <div class="hero-note"><span aria-hidden="true">⏱</span> บทเรียนสั้นๆ · เริ่มได้โดยไม่ต้องมีพื้นฐาน</div>
         </div>
     </header>
 
@@ -209,7 +211,9 @@
             <button class="tab-btn" id="tab-formula" role="tab" aria-selected="false" aria-controls="formula" tabindex="-1">02 · เขียน Prompt</button>
             <button class="tab-btn" id="tab-support" role="tab" aria-selected="false" aria-controls="support" tabindex="-1">03 · งาน Support</button>
             <button class="tab-btn" id="tab-career" role="tab" aria-selected="false" aria-controls="career" tabindex="-1">04 · สมัครงาน</button>
-            <button class="tab-btn" id="tab-quiz" role="tab" aria-selected="false" aria-controls="quiz" tabindex="-1">05 · แบบทดสอบ</button>
+            <button class="tab-btn" id="tab-images" role="tab" aria-selected="false" aria-controls="images" tabindex="-1">05 · ทำงานกับภาพ</button>
+            <button class="tab-btn" id="tab-coding" role="tab" aria-selected="false" aria-controls="coding" tabindex="-1">06 · สร้างโปรแกรม</button>
+            <button class="tab-btn" id="tab-quiz" role="tab" aria-selected="false" aria-controls="quiz" tabindex="-1">07 · แบบทดสอบ</button>
         </nav>
     </div>
 
@@ -335,9 +339,69 @@
             </article>
         </section>
 
+        <section id="images" class="section" role="tabpanel" aria-labelledby="tab-images" tabindex="0">
+            <div class="section-heading">
+                <span class="eyebrow">บทเรียนที่ 5 · ทดลองใช้ AI กับภาพ</span>
+                <h2>ให้ AI ช่วยดูและทำงานกับภาพ</h2>
+                <p>AI บางเครื่องมือช่วยอธิบายภาพ อ่านตัวหนังสือ หรือสร้างและแก้ไขภาพได้ ความสามารถขึ้นอยู่กับเครื่องมือและแผนที่ใช้งาน</p>
+            </div>
+            <article class="card">
+                <h3><span aria-hidden="true">🔎</span> ถามคำถามเกี่ยวกับภาพ</h3>
+                <p>เมื่อเครื่องมือรองรับการแนบภาพ คุณอาจขอให้ AI อธิบายสิ่งที่เห็น อ่านข้อความบนป้าย หรือช่วยสรุปกราฟได้ แต่ AI อาจอ่านข้อความหรือตีความภาพผิด</p>
+                <div class="prompt-box">
+                    <div class="prompt-label"><span>Prompt ตัวอย่าง</span><span>แนบภาพที่ไม่เป็นความลับ</span></div>
+                    <div class="prompt-text" id="prompt-image-read">ช่วยอธิบายภาพนี้เป็นภาษาไทยด้วยคำง่ายๆ บอกสิ่งสำคัญที่เห็น 3 ข้อ ถ้ามีข้อความในภาพช่วยอ่านข้อความด้วย หากส่วนใดไม่ชัดเจนหรือไม่แน่ใจ ให้บอกตามตรงและอย่าเดา</div>
+                    <button class="copy-btn" type="button" data-copy="prompt-image-read"><span aria-hidden="true">▢</span> คัดลอก Prompt</button>
+                </div>
+            </article>
+            <article class="card">
+                <h3><span aria-hidden="true">🎨</span> สร้างหรือปรับไอเดียภาพ</h3>
+                <p>บอกสิ่งที่อยากเห็น เช่น หัวข้อ บรรยากาศ สี และรูปแบบ แล้วค่อยขอปรับทีละอย่าง ผลลัพธ์อาจไม่ตรงตามต้องการทุกครั้ง และตัวหนังสือในภาพอาจผิด</p>
+                <div class="prompt-box">
+                    <div class="prompt-label"><span>Prompt ตัวอย่าง</span><span>ปรับหัวข้อและสีได้</span></div>
+                    <div class="prompt-text" id="prompt-image-create">ช่วยสร้างภาพประกอบสำหรับ [หัวข้อ] ใช้บรรยากาศ [สดใส/สงบ/สนุก] และสีหลัก [สี] ทำภาพโดยไม่มีตัวหนังสือ อธิบายแนวคิดของภาพเป็นภาษาไทย หากสร้างภาพโดยตรงไม่ได้ ให้เขียน Prompt สำหรับนำไปใช้กับเครื่องมือสร้างภาพแทน</div>
+                    <button class="copy-btn" type="button" data-copy="prompt-image-create"><span aria-hidden="true">▢</span> คัดลอก Prompt</button>
+                </div>
+            </article>
+            <div class="callout">อย่าอัปโหลดภาพบัตรประชาชน เอกสารส่วนตัว ภาพลูกค้า หรือภาพที่เปิดเผยข้อมูลส่วนบุคคล ตรวจสอบผลลัพธ์ก่อนเชื่อหรือแชร์ทุกครั้ง</div>
+            <article class="card">
+                <span class="tip-tag">ลองทำด้วยตัวเอง</span>
+                <h3><span aria-hidden="true">🧪</span> ฝึกอธิบายภาพ</h3>
+                <p>เลือกภาพทั่วไปที่ไม่มีข้อมูลส่วนตัว ขอให้ AI อธิบายภาพ แล้วตรวจดูว่ามีจุดไหนที่ AI เข้าใจผิดหรือเดาเพิ่มหรือไม่</p>
+            </article>
+        </section>
+
+        <section id="coding" class="section" role="tabpanel" aria-labelledby="tab-coding" tabindex="0">
+            <div class="section-heading">
+                <span class="eyebrow">บทเรียนที่ 6 · สร้างสิ่งเล็กๆ ด้วย AI</span>
+                <h2>เริ่มทำโปรแกรมง่ายๆ โดยไม่ต้องเป็นโปรแกรมเมอร์</h2>
+                <p>เริ่มจากปัญหาเล็กๆ ให้ AI ช่วยสร้าง อธิบาย และแก้ไขทีละขั้น</p>
+            </div>
+            <article class="card">
+                <h3><span aria-hidden="true">💡</span> เริ่มจากสิ่งที่อยากให้โปรแกรมช่วย</h3>
+                <p>ตัวอย่างเช่น รายการสิ่งที่ต้องทำ เครื่องคิดเลขค่าใช้จ่าย หรือบัตรคำศัพท์สำหรับทบทวนบทเรียน ให้เริ่มจากฟังก์ชันเดียวก่อน แล้วค่อยเพิ่มความสามารถ</p>
+                <div class="steps">
+                    <div class="step"><span class="step-number">1</span><div><strong>อธิบายเป้าหมาย</strong><p>บอกว่าใครจะใช้ และอยากให้โปรแกรมทำอะไร</p></div></div>
+                    <div class="step"><span class="step-number">2</span><div><strong>ขอโปรแกรมแบบง่าย</strong><p>ขอให้ AI อธิบายโค้ดเป็นภาษาไทยและบอกวิธีทดลองทีละขั้น</p></div></div>
+                    <div class="step"><span class="step-number">3</span><div><strong>ทดลองและปรับทีละอย่าง</strong><p>ลองใช้งานจริง ถ้าเกิดข้อผิดพลาด ให้ส่งข้อความผิดพลาดที่ไม่มีข้อมูลส่วนตัวกลับไปถาม AI</p></div></div>
+                </div>
+            </article>
+            <article class="card">
+                <span class="tip-tag">Prompt พร้อมลอง</span>
+                <h3><span aria-hidden="true">🧮</span> ทำรายการบันทึกค่าใช้จ่ายอย่างง่าย</h3>
+                <p>เริ่มทดลองบนคอมพิวเตอร์ได้โดยบันทึกโค้ดเป็นไฟล์ HTML แล้วเปิดด้วยเว็บเบราว์เซอร์</p>
+                <div class="prompt-box">
+                    <div class="prompt-label"><span>Prompt ตัวอย่าง</span><span>ไม่ต้องเชื่อมต่อบริการภายนอก</span></div>
+                    <div class="prompt-text" id="prompt-small-app">ช่วยสร้างโปรแกรมบันทึกค่าใช้จ่ายอย่างง่ายสำหรับมือใหม่ เป็นไฟล์ HTML ไฟล์เดียว ใช้ HTML, CSS และ JavaScript ที่ทำงานในเบราว์เซอร์ ไม่ใช้ไลบรารีหรือบริการภายนอก เพิ่มรายการพร้อมจำนวนเงิน แสดงยอดรวม และลบรายการได้ อธิบายโค้ดและวิธีบันทึกไฟล์กับทดลองใช้งานเป็นภาษาไทยทีละขั้น ถ้ามีข้อมูลที่ยังไม่ชัดเจน ให้ถามฉันก่อน</div>
+                    <button class="copy-btn" type="button" data-copy="prompt-small-app"><span aria-hidden="true">▢</span> คัดลอก Prompt</button>
+                </div>
+            </article>
+            <div class="callout">ทดลองด้วยข้อมูลสมมติเท่านั้น อย่าใส่รหัสผ่านหรือข้อมูลการเงินจริงลงในโปรแกรมที่สร้างขึ้น และอย่าเปิดใช้โค้ดที่ไม่เข้าใจโดยไม่ตรวจสอบก่อน</div>
+        </section>
+
         <section id="quiz" class="section" role="tabpanel" aria-labelledby="tab-quiz" tabindex="0">
             <div class="section-heading">
-                <span class="eyebrow">บทเรียนที่ 5 · ทบทวนความเข้าใจ</span>
+                <span class="eyebrow">บทเรียนที่ 7 · ทบทวนความเข้าใจ</span>
                 <h2>ลองทำแบบทดสอบสั้นๆ</h2>
                 <p>เลือกคำตอบที่เหมาะสมที่สุดในแต่ละข้อ</p>
             </div>
@@ -433,6 +497,26 @@
                 ],
                 answer: 2,
                 explanation: 'ถูกต้อง ควรตรวจสอบและใช้วิจารณญาณของเราทุกครั้ง'
+            },
+            {
+                question: 'เมื่อต้องการให้ AI ช่วยอธิบายภาพ ควรทำอย่างไร?',
+                options: [
+                    'ส่งภาพเอกสารส่วนตัวเพื่อให้ AI อ่านได้ละเอียด',
+                    'ใช้ภาพทั่วไปที่ไม่มีข้อมูลส่วนตัว และตรวจสอบคำอธิบาย',
+                    'เชื่อทุกข้อความที่ AI อ่านจากภาพทันที'
+                ],
+                answer: 1,
+                explanation: 'ถูกต้อง ควรปกป้องข้อมูลส่วนตัวและตรวจสอบสิ่งที่ AI อ่านหรือมองเห็น'
+            },
+            {
+                question: 'ถ้าอยากให้ AI ช่วยสร้างโปรแกรมสำหรับมือใหม่ ควรเริ่มอย่างไร?',
+                options: [
+                    'บอกเป้าหมายให้ชัด ขอคำอธิบาย และทดลองทีละขั้น',
+                    'ขอโปรแกรมขนาดใหญ่โดยไม่บอกว่าต้องทำอะไร',
+                    'ใส่รหัสผ่านจริงในโปรแกรมเพื่อทดสอบ'
+                ],
+                answer: 0,
+                explanation: 'ใช่แล้ว เริ่มจากเป้าหมายเล็กๆ ขอคำอธิบาย และใช้ข้อมูลสมมติในการทดลอง'
             }
         ];
         let questionIndex = 0;
